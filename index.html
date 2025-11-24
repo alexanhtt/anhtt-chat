@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Chat</title>
+  <link rel="icon" href="anhtticon.png" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- CSS chính -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap" id="wrap">
+    <div class="title-wrap">
+      <h2 id="logo">Anhtt</h2>
+    </div>
+
+    <!-- Thông báo nhỏ -->
+    <small style="display:block; text-align:center;">
+      <i><b>Lưu ý:</b> Lịch sử tin nhắn có thể mất nếu website tạm ngưng hoạt động.</i>
+    </small>
+    <hr>
+
+    <!-- Giao diện chọn vai trò -->
+    <div id="choice">
+      <div>Bạn là User hay Admin?</div>
+      <div>
+        <button id="btnUser" class="btn">User</button>
+        <button id="btnAdmin" class="btn">Admin</button>
+      </div>
+    </div>
+
+    <!-- Panel User -->
+    <div id="userPanel" class="panel">
+      <div id="chat" aria-live="polite"></div>
+
+      <div class="row">
+        <input id="msg" placeholder="Oge! Nói gì đê..." style="flex:1" />
+        <button id="sendUser" class="btn">Send</button>
+      </div>
+    </div>
+
+    <!-- Panel đăng nhập Admin -->
+    <div id="adminLogin" class="panel" style="text-align:center;">
+      <p>
+        Admin password:<br />
+        <input id="adminPw" type="password" style="margin-top:8px; width:220px;" />
+      </p>
+
+      <div>
+        <button id="loginBtn" class="btn">Login</button>
+        <div class="sys" id="loginMsg"></div>
+      </div>
+    </div>
+
+    <!-- Panel chính của Admin -->
+    <div id="adminPanel" class="panel">
+      <h3>Admin</h3>
+
+      <!-- Danh sách người dùng đã biết -->
+      <div>
+        <strong style="color:var(--muted)">Known users:</strong>
+        <div id="userList"></div>
+      </div>
+
+      <hr />
+
+      <!-- Khu vực chat riêng với user -->
+      <div id="adminChat" style="display:none;">
+        <h4><span id="chatWith"></span></h4>
+
+        <div id="chatAdmin"></div>
+
+        <div class="row">
+          <input id="adminMsg" placeholder="Type message..." style="flex:1" />
+          <button id="sendAdmin" class="btn">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("logo").onclick = function () {
+      location.reload();
+    };
+  </script>
+
+  <!-- JS xử lý logic -->
+  <script src="client.js"></script>
+</body>
+</html>

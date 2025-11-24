@@ -1,0 +1,9 @@
+{
+  "name": "anon-chat",
+  "version": "1.0.0",
+  "description": "Anonymous chat between User and Admin with SSE",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
